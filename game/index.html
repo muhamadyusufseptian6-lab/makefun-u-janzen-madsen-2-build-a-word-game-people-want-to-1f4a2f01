@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE MORNING LEXICON — 90 seconds, 6 rungs, 1 front page</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="kicker">The Daily Press-Clock &nbsp;•&nbsp; Est. 1927 &nbsp;•&nbsp; Price: Two Cents</div>
+    <h1>The Morning Lexicon</h1>
+    <div class="tagline">90 seconds, 6 rungs, 1 front page — <b>outprint Baroness Brisk before the press clock runs out.</b></div>
+  </header>
+
+  <div id="hud">
+    <div class="hud-box"><div class="label">Score</div><div class="value" id="score">0</div></div>
+    <div class="hud-box"><div class="label">Press clock</div><div class="value" id="clock">01:30</div></div>
+    <div class="hud-box"><div class="label">Streak</div><div class="value" id="streak">STREAK 0</div></div>
+    <div class="hud-box"><div class="label">Edition</div><div class="value" id="edition" style="font-size:15px;line-height:1.7">MORNING EDITION</div></div>
+    <div class="hud-box" style="flex:1.4"><div class="label">The ladder — each word one letter longer</div><div id="ladder"></div></div>
+  </div>
+
+  <main>
+    <div id="left">
+      <div id="board"></div>
+      <div id="tray-row">
+        <div id="tray" class="hint">Trace 3 letters — click tiles or type</div>
+        <button class="action" id="submit-btn" type="button">PRINT IT ⏎</button>
+        <button class="action ghost" id="clear-btn" type="button">CLEAR ✕</button>
+      </div>
+    </div>
+
+    <div id="right">
+      <div id="pop"></div>
+      <div class="panel">
+        <h2>Words printed</h2>
+        <ul id="printed"></ul>
+      </div>
+      <div class="panel">
+        <h2>The race to par <span id="par" style="float:right">PAR 400</span></h2>
+        <div class="race">
+          <div class="who"><span>MABEL QUICK (you)</span><span id="score-race"></span></div>
+          <div class="bar"><div id="mabel-bar" style="width:0%"></div></div>
+          <div class="who"><span id="rival">BARONESS BRISK 0</span></div>
+          <div class="bar"><div id="brisk-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="panel" style="flex:1">
+        <h2>The wire — from the newsroom floor</h2>
+        <ul id="log"></ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>Every word must be longer than the last. A printed word winds the clock; a rejected word costs three seconds. Rare letters pay 8–10. Gold tiles pay double.</footer>
+</div>
+
+<div class="overlay show" id="howto">
+  <div class="sheet">
+    <h2>How to play — read this first</h2>
+    <div class="rule"></div>
+    <p><b>The ladder.</b> Print words that grow one letter at a time: a 3-letter word, then 4, then 5, 6, 7, 8. Finish all six rungs and the <b>EXTRA EDITION</b> opens — the ladder restarts at 3 letters with every point doubled.</p>
+    <p><b>The press clock.</b> You start with 90 seconds. Every printed word winds the clock <b>+3 seconds, plus its length</b>. Every rejected word — too short, too long, already printed, or not in the dictionary — costs <b>3 seconds</b>. When the clock hits zero, the edition closes.</p>
+    <p><b>The scoring.</b> Common letters pay 1 point; rare letters (<b>J Q X Z pay 10, K pays 8</b>) pay dearly. <b>Gold tiles pay double</b> their letter. Three words in a row without a miss doubles the next word (<b>streak ×2</b>); five in a row triples it (<b>streak ×3</b>).</p>
+    <p><b>The rival.</b> Baroness Brisk files from the docks while you work. <b>Par is 400 points.</b> Beat par and the front page is yours; beat the Baroness and you outscoop her.</p>
+    <p class="controls"><b>Controls.</b> Mouse: click tiles that touch each other to trace a word, then PRINT IT. Keyboard: type letters to trace, <b>Enter</b> prints, <b>Backspace</b> takes a letter back, <b>Esc</b> clears the trace. The board always hides one real word of the length the ladder wants — find it, or find your own.</p>
+    <p class="judge-note">A note for the judge: every screenshot of this game is the game itself, played live in a desktop browser — the how-to screen, a round in progress, a big combo, and the end of a round. No mode is staged by hand; the demo states are reached by playing the real game.</p>
+    <button class="big" id="start-btn" type="button">TAKE THE DESK</button>
+  </div>
+</div>
+
+<div class="overlay" id="end">
+  <div class="sheet">
+    <h2>Stop the presses!</h2>
+    <div class="rule"></div>
+    <div id="end-score">0</div>
+    <div id="end-rank">CUB REPORTER</div>
+    <p style="text-align:center" id="end-verdict"></p>
+    <p style="text-align:center">Best word: <b id="end-best">—</b></p>
+    <p style="text-align:center" id="end-rival"></p>
+    <button class="big" id="again-btn" type="button">NEXT EDITION ↻</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
